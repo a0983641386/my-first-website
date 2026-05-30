@@ -1,0 +1,368 @@
+body { 
+    font-family: "Microsoft JhengHei", Arial, sans-serif; 
+    background-color: #f4f6f8; 
+    margin: 0; 
+    padding: 10px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    position: relative; 
+    overflow-x: hidden;
+}
+
+body::before { 
+    content: ""; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(135deg, rgba(231,76,60,0.1) 0%, rgba(52,152,219,0.1) 50%, rgba(46,204,113,0.1) 100%); 
+    z-index: -1; 
+}
+
+.page-title { 
+    font-size: 1.4rem; 
+    font-weight: bold; 
+    color: #333; 
+    margin-bottom: 10px; 
+    text-align: center; 
+}
+
+/* --- 頂部控制面板 --- */
+.control-panel { 
+    background: #fff; 
+    padding: 12px 15px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+    margin-bottom: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    border-left: 6px solid #e67e22; 
+    width: 100%; 
+    max-width: 450px; 
+    box-sizing: border-box;
+}
+.control-row { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+.control-label { 
+    font-weight: bold; 
+    color: #333; 
+    font-size: 15px;
+}
+.btn-zoom { 
+    background: #34495e; 
+    color: #fff; 
+    border: none; 
+    padding: 6px 15px; 
+    border-radius: 4px; 
+    font-size: 14px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+.btn-zoom:active { 
+    transform: scale(0.95); 
+}
+.btn-num-zoom { 
+    background: #16a085; 
+    color: #fff; 
+    border: none; 
+    padding: 6px 15px; 
+    border-radius: 4px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+.btn-num-zoom:active { 
+    transform: scale(0.95); 
+}
+
+.lottery-section { 
+    width: 100%; 
+    max-width: 720px; 
+    margin-bottom: 40px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+}
+
+/* 縮放外框 */
+.box-wrapper { 
+    width: 720px; 
+    height: 480px; 
+    display: flex; 
+    justify-content: center; 
+    position: relative; 
+}
+
+/* --- 截圖目標區 (套用上傳的底圖) --- */
+.capture-box {
+    width: 720px;
+    height: 480px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    position: absolute;
+    top: 0; left: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    transform-origin: top center;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    border: none !important;
+}
+
+/* 根據不同的彩種套用對應的檔案名稱 */
+.theme-fantasy5 { background-image: url('https://i.ibb.co/x8L12LcJ/a.png') !important; }
+.theme-nla      { background-image: url('https://i.ibb.co/KxBr87Ld/a.png') !important; }
+.theme-lto539   { background-image: url('https://i.ibb.co/N2vGnGF5/539a.png') !important; }
+.theme-lotto    { background-image: url('https://i.ibb.co/ymc3s0Vt/a.png') !important; }
+.theme-hk       { background-image: url('https://i.ibb.co/99qLxKGZ/a.png') !important; }
+
+.logo-box { display: none !important; }
+
+/* --- 日期位置調整：全面一致 --- */
+.cap-header { 
+    position: absolute !important; 
+    top: 18px !important; 
+    right: 18px !important; 
+    z-index: 12;
+}
+.cap-date { 
+    font-size: 15px !important;
+    line-height: 1.1;
+    font-weight: 900; 
+    padding: 6px 14px; 
+    border-radius: 18px; 
+    background: rgba(255,255,255,0.96); 
+    color: #333; 
+    border: 2px solid #d6d6d6;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    white-space: nowrap;
+}
+
+/* 各彩種只調整位置，不再調整字體大小 */
+#cap-fantasy5 .cap-header { top: 18px !important; right: 18px !important; }
+#cap-nla .cap-header { top: 14px !important; right: 16px !important; }
+#cap-lto539 .cap-header { top: 16px !important; right: 16px !important; }
+#cap-lotto .cap-header { top: 18px !important; right: 18px !important; }
+#cap-hk .cap-header { top: 18px !important; right: 18px !important; }
+
+/* --- 全域波色顏色 --- */
+.text-red { color: #e74c3c !important; }
+.text-blue { color: #3498db !important; }
+.text-green { color: #2ecc71 !important; }
+.bg-red { background: #e74c3c !important; color: #fff !important; }
+.bg-blue { background: #3498db !important; color: #fff !important; }
+.bg-green { background: #2ecc71 !important; color: #fff !important; }
+
+/* --- 天天樂號碼球設定 --- */
+#cap-fantasy5 .cap-body {
+    position: absolute !important;
+    top: 155px !important; 
+    left: 0 !important;
+    width: 100% !important;
+    display: flex; justify-content: center;
+    z-index: 5;
+}
+.f5-balls { display: flex; gap: 18px; z-index: 5;}
+.f5-ball { 
+    position: relative; 
+    width: 92px; 
+    height: 92px; 
+    background: #fff !important; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: var(--f5-fs, 58px); 
+    font-weight: 900; 
+    box-shadow: 0 5px 10px rgba(0,0,0,0.24) !important; 
+    border: 5px solid #f1c40f !important;
+}
+.f5-ball-num { position: relative; z-index: 5; text-shadow: 1px 1px 0 #fff; }
+
+/* --- 迦納彩號碼球設定 --- */
+#cap-nla .cap-body {
+    position: absolute !important;
+    top: 148px !important; 
+    left: 0 !important;
+    width: 100% !important;
+    display: flex; justify-content: center;
+    z-index: 6;
+}
+.nla-balls { display: flex; gap: 12px; }
+.nla-ball { 
+    width: 82px; 
+    height: 96px; 
+    background: #111 !important; 
+    border-radius: 10px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: calc(var(--nla-fs, 52px) + 10px); 
+    font-family: monospace; 
+    font-weight: bold; 
+    border: 3px solid #4a4a4a !important; 
+    box-shadow: 0 5px 10px rgba(0,0,0,0.35) !important; 
+    color: #ff5a42 !important;
+}
+
+.fake-7-ball, .fake-7-shirt { display: none !important; }
+
+.nla-logo-mask {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 330px; height: 116px; border-radius: 56px; z-index: 3;
+    background: #f1d225;
+    box-shadow: 0 0 0 8px #f1d225;
+    pointer-events: none;
+}
+.nla-logo-overlay {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    width: 286px; height: 90px; border-radius: 46px; z-index: 4;
+    background: linear-gradient(180deg, #078338 0%, #046128 100%);
+    border: 5px solid #ffd64a; box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 2px 10px rgba(255,255,255,0.18);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1.02; letter-spacing: 2px; text-shadow: 2px 2px 3px rgba(0,0,0,0.45);
+    pointer-events: none;
+}
+.nla-logo-overlay .star { color:#ffe16a; font-size: 16px; font-weight: 900; letter-spacing: 6px; }
+.nla-logo-overlay .main { font-size: 40px; font-weight: 900; margin: 3px 0; }
+.nla-logo-overlay .sub { color:#ffe16a; font-size: 18px; font-weight: 900; letter-spacing: 8px; }
+
+/* --- 539 專屬設定 --- */
+#cap-lto539 .sq-balls-wrapper { 
+    position: absolute; top: 120px; left: 40px; width: 640px; 
+    display: flex; flex-direction: column; z-index: 5; 
+}
+#cap-lto539 .sq-row { 
+    display: flex; justify-content: space-between; 
+    background: rgba(255,255,255,0.95); border: 2px solid #ddd; margin-bottom: 6px; border-radius: 6px; padding: 10px 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;
+}
+#cap-lto539 .sq-ball { flex: 1; text-align: center; font-size: 58px; font-weight: 900; border-right: 2px solid #eee; position: relative;}
+#cap-lto539 .sq-ball:last-child { border-right: none; }
+#cap-lto539 .cir-balls-wrapper { 
+    position: absolute; top: 280px; left: 180px; width: calc(100% - 220px); display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 15px; z-index: 5; 
+}
+#cap-lto539 .cir-ball { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; box-shadow: 0 4px 8px rgba(0,0,0,0.2); position: relative;}
+
+/* --- 大樂透 專屬設定 --- */
+#cap-lotto .sq-balls-wrapper { 
+    position: absolute; top: 120px; left: 40px; width: 640px; display: flex; flex-direction: column; z-index: 5; 
+}
+#cap-lotto .sq-row { 
+    display: flex; justify-content: space-between; background: rgba(255,255,255,0.95); border: 2px solid #ddd; margin-bottom: 6px; border-radius: 6px; padding: 10px 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; box-sizing: border-box;
+}
+#cap-lotto .sq-ball { flex: 1; text-align: center; font-size: 48px; font-weight: 900; border-right: 2px solid #eee; position: relative;}
+#cap-lotto .sq-ball:last-child { border-right: none; }
+#cap-lotto .cir-balls-wrapper { 
+    position: absolute; top: 276px; left: 180px; width: calc(100% - 220px); display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; z-index: 5; 
+}
+#cap-lotto .cir-ball { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; box-shadow: 0 4px 8px rgba(0,0,0,0.2); position: relative;}
+
+/* --- 特碼強化樣式 --- */
+.special-text-glow { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 16px; font-weight: 900; color: #fff; background: #e74c3c; padding: 2px 8px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap; z-index: 10; letter-spacing: 2px;}
+.special-ball-glow { 
+    border: 4px solid #f1c40f !important; 
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.8), inset 0 0 10px rgba(255,255,255,0.5) !important; 
+}
+#cap-lotto .sq-ball.special-ball-glow { background: #fffbe6; color: #d35400 !important; }
+
+.order-label { font-size: 14px; font-weight: bold; color: #555; text-align: left; margin-bottom: 4px; text-shadow: 1px 1px 0 #fff; padding-left: 5px;}
+
+/* --- 六合彩專屬設定 --- */
+#cap-hk .hk-sq-balls-wrapper { 
+    position: absolute; top: 72px; left: 40px; width: 640px; display: flex; flex-direction: column; z-index: 5; 
+}
+#cap-hk .hk-sq-row { 
+    display: flex; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box;
+}
+#cap-hk .hk-sq-ball {
+    width: 92px; height: 114px; flex: none;
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900; position: relative;
+    background: linear-gradient(180deg, rgba(16,34,88,0.98) 0%, rgba(7,18,49,0.98) 100%);
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.10);
+    text-shadow:
+        0 0 2px rgba(255,255,255,0.42),
+        0 0 6px rgba(255,255,255,0.16),
+        0 1px 0 rgba(255,255,255,0.18);
+}
+
+#cap-hk .hk-info-row {
+    position: absolute !important;
+    top: 212px !important;
+    left: 198px !important;
+    width: 470px !important;
+    display: flex; align-items: center; justify-content: flex-start; gap: 9px;
+    z-index: 5;
+}
+.hk-taihao-side {
+    color: #fff; font-size: 25px; font-weight: 900; letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.85); white-space: nowrap;
+    min-width: 58px;
+}
+.hk-taihao-balls { display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+.th-ball { width: 52px; height: 48px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.97) !important; box-shadow: 0 5px 10px rgba(0,0,0,0.42) !important;}
+.th-ball-inner { font-size: 33px; font-weight: 900; color: #e74c3c !important; background: transparent !important;}
+
+.hk-special-ball {
+    width: 92px; height: 86px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(98,58,0,0.98) 0%, rgba(56,31,0,0.98) 100%);
+    border: 4px solid #f1c40f; box-shadow: 0 0 15px rgba(241, 196, 15, 0.8), inset 0 0 10px rgba(255,255,255,0.25), 0 5px 10px rgba(0,0,0,0.25);
+    font-size: 56px; font-weight: 900; color: #fff7d6;
+    text-shadow:
+        0 0 2px rgba(255,255,255,0.45),
+        0 0 6px rgba(255,255,255,0.14),
+        0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    margin-left: 6px;
+}
+#cap-hk .hk-special-ball .special-text-glow {
+    top: -18px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+#cap-hk .hk-tsw-row {
+    position: absolute !important;
+    top: 294px !important;
+    left: 240px !important;
+    width: 360px !important;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5;
+}
+.hk-tsw-inline {
+    color: #f7d04a !important; font-size: 29px; font-weight: 900; letter-spacing: 2px; white-space: nowrap;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.85);
+}
+
+.agent-banner { display: none !important; }
+
+/* --- 外部控制按鈕區 --- */
+.btn-section { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; width: 100%; max-width: 450px;}
+.action-row { display: flex; gap: 8px; width: 100%; }
+.action-btn { flex: 1; padding: 10px; font-size: 15px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.15); display: flex; justify-content: center; align-items: center; gap: 4px; transition: all 0.2s;}
+
+.btn-update { background: #3498db; }
+.btn-update:active { transform: scale(0.98);}
+.btn-update2 { background: #9b59b6; }
+.btn-update2:active { transform: scale(0.98);}
+.btn-share { background: #00B900; flex: 1.5; font-size: 16px;}
+.btn-share:active { background: #009900; transform: scale(0.98);}
+.loading { opacity: 0.6; pointer-events: none; }
+
+.placeholder-text { color: rgba(0,0,0,0.4); font-weight: bold; font-size: 1.6rem; text-align: center; width: 100%; padding-top: 50px;}

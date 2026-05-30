@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>綜合彩球截圖</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>綜合彩球橫向截圖版 (版面修正版 v9)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="page-title" id="today-date">自動抓取開獎工具 (版面修正版 v9)</div>
+
+    <div class="control-panel">
+        <div class="control-row">
+            <label class="control-label">🔍 畫面縮放：</label>
+            <div>
+                <button class="btn-zoom" onclick="setZoom(-0.05)">➖ 縮小</button>
+                <span id="zoom-val" style="font-weight:bold; width: 50px; display:inline-block; text-align:center;">100%</span>
+                <button class="btn-zoom" onclick="setZoom(0.05)">➕ 放大</button>
+            </div>
+        </div>
+        <div class="control-row">
+            <label class="control-label">🔢 數字大小：</label>
+            <div>
+                <button class="btn-num-zoom" onclick="setNumZoom(-0.05)">➖ 縮小</button>
+                <span id="num-zoom-val" style="font-weight:bold; width: 50px; display:inline-block; text-align:center;">100%</span>
+                <button class="btn-num-zoom" onclick="setNumZoom(0.05)">➕ 放大</button>
+            </div>
+        </div>
+        <div style="font-size: 12px; color: #666; text-align: center; margin-top: 5px;">* 截圖時系統會自動還原高畫質！</div>
+    </div>
+
+    <div class="lottery-section">
+        <div class="box-wrapper" id="wrap-fantasy5">
+            <div class="capture-box theme-fantasy5" id="cap-fantasy5">
+                <div class="cap-header"><span class="cap-date" id="date-fantasy5">未更新</span></div>
+                <div class="cap-body" id="f5-container"><span class="placeholder-text">等待連線中...</span></div>
+            </div>
+        </div>
+        <div class="btn-section">
+            <div class="action-row">
+                <button class="action-btn btn-update" id="btn-update-fantasy5-1" onclick="fetchSingleSite('fantasy5', 1)">🔄 線路一</button>
+                <button class="action-btn btn-update2" id="btn-update-fantasy5-2" onclick="fetchSingleSite('fantasy5', 2)">🔄 線路二</button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn btn-share" id="btn-share-fantasy5" onclick="shareSingleCard('fantasy5', '天天樂')">🟢 截圖分享 (橫向)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lottery-section">
+        <div class="box-wrapper" id="wrap-nla">
+            <div class="capture-box theme-nla" id="cap-nla">
+                <div class="cap-header"><span class="cap-date" id="date-nla">未更新</span></div>
+                <div class="nla-logo-mask"></div>
+                <div class="nla-logo-overlay"><div class="star">5 STAR</div><div class="main">迦納彩</div><div class="sub">NLA</div></div>
+                <div class="fake-7-ball">7</div>
+                <div class="fake-7-shirt">7</div>
+                <div class="cap-body" id="nla-container"><span class="placeholder-text">等待連線中...</span></div>
+            </div>
+        </div>
+        <div class="btn-section">
+            <div class="action-row">
+                <button class="action-btn btn-update" id="btn-update-nla-1" onclick="fetchSingleSite('nla', 1)">🔄 線路一</button>
+                <button class="action-btn btn-update2" id="btn-update-nla-2" onclick="fetchSingleSite('nla', 2)">🔄 線路二</button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn btn-share" id="btn-share-nla" onclick="shareSingleCard('nla', '迦納彩')">🟢 截圖分享 (橫向)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lottery-section">
+        <div class="box-wrapper" id="wrap-lto539">
+            <div class="capture-box theme-lto539" id="cap-lto539">
+                <div class="cap-header"><span class="cap-date" id="date-lto539">未更新</span></div>
+                <div id="lto539-container"><span class="placeholder-text">等待連線中...</span></div>
+            </div>
+        </div>
+        <div class="btn-section">
+            <div class="action-row">
+                <button class="action-btn btn-update" id="btn-update-lto539-1" onclick="fetchSingleSite('lto539', 1)">🔄 線路一 (速彩網)</button>
+                <button class="action-btn btn-update2" id="btn-update-lto539-2" onclick="fetchSingleSite('lto539', 2)">🔄 線路二 (研究院)</button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn btn-share" id="btn-share-lto539" onclick="shareSingleCard('lto539', '今彩539')">🟢 截圖分享 (橫向)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lottery-section">
+        <div class="box-wrapper" id="wrap-lotto">
+            <div class="capture-box theme-lotto" id="cap-lotto">
+                <div class="cap-header"><span class="cap-date" id="date-lotto">未更新</span></div>
+                <div id="lotto-container"><span class="placeholder-text">等待連線中...</span></div>
+            </div>
+        </div>
+        <div class="btn-section">
+            <div class="action-row">
+                <button class="action-btn btn-update" id="btn-update-lotto-1" onclick="fetchSingleSite('lotto', 1)">🔄 線路一</button>
+                <button class="action-btn btn-update2" id="btn-update-lotto-2" onclick="fetchSingleSite('lotto', 2)">🔄 線路二</button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn btn-share" id="btn-share-lotto" onclick="shareSingleCard('lotto', '大樂透')">🟢 截圖分享 (橫向)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lottery-section">
+        <div class="box-wrapper" id="wrap-hk">
+            <div class="capture-box theme-hk" id="cap-hk">
+                <div class="cap-header"><span class="cap-date" id="date-hk">未更新</span></div>
+                <div id="hk-container"><span class="placeholder-text">等待連線中...</span></div>
+            </div>
+        </div>
+        <div class="btn-section">
+            <div class="action-row">
+                <button class="action-btn btn-update" id="btn-update-hk-1" onclick="fetchSingleSite('hk', 1)">🔄 線路一</button>
+                <button class="action-btn btn-update2" id="btn-update-hk-2" onclick="fetchSingleSite('hk', 2)">🔄 線路二</button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn btn-share" id="btn-share-hk" onclick="shareSingleCard('hk', '六合彩')">🟢 截圖分享 (橫向)</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
